@@ -137,3 +137,25 @@ body {
     animation: none;
   }
 }
+/* horizontal scroll without a visible scrollbar (navbar links, filter chips) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* soft fade at both ends of a sideways-scrolling row, so cut-off items read as "scroll for more" */
+.edge-fade {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+
+/* same fade, only while the filter chips scroll (they wrap on wider screens) */
+@media (max-width: 639px) {
+  .edge-fade-mobile {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+}
