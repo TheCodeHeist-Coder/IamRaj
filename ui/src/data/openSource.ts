@@ -180,6 +180,26 @@ export const contributions: Contribution[] = [
     status: "Merged",
     mergedOn: "Nov 26, 2026",
   },
+  {
+    title: "Sanitize API key out of metrics network and decode errors",
+    description:
+      "Fixed the OneBusAway API key leaking into Sentry events and logs when a metrics request failed, because Go's network error repeats the full request URL. Found and fixed a second leak in the server-mode probe while checking the other call sites, with tests that show the leak on main.",
+    org: "OneBusAway",
+    project: "watchdog",
+    prLink: "https://github.com/OneBusAway/watchdog/pull/460",
+    status: "Merged",
+    mergedOn: "Nov 28, 2026",
+  },
+  {
+    title: "Make metric collection in tests independent of test order",
+    description:
+      "Fixed tests that hung or checked the wrong server when run in a shuffled order — 13 hangs and one wrong-label failure across 40 seeds on main. Switched four test sites to a helper that drains metrics safely, so the tests pass in any order.",
+    org: "OneBusAway",
+    project: "watchdog",
+    prLink: "https://github.com/OneBusAway/watchdog/pull/465",
+    status: "Merged",
+    mergedOn: "Nov 28, 2026",
+  },
 ]
 
 // Orgs / projects you're aiming to contribute to next
