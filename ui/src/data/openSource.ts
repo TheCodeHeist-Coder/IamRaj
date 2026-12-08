@@ -200,11 +200,102 @@ export const contributions: Contribution[] = [
     status: "Merged",
     mergedOn: "Nov 28, 2026",
   },
+  {
+    title: "Read the stops.txt direction column",
+    description:
+      "Added support for the optional stops.txt direction column, a OneBusAway extension that go-gtfs was dropping, so Maglev can match OneBusAway Java. On TriMet's feed 1,198 of 5,967 stops got a different direction from Java; with this and a follow-up Maglev change, all of them match.",
+    org: "OneBusAway",
+    project: "go-gtfs",
+    prLink: "https://github.com/OneBusAway/go-gtfs/pull/73",
+    status: "Merged",
+    mergedOn: "Nov 29, 2026",
+  },
+  {
+    title: "Reset freshness counters so TestVehicleFreshnessTransitions survives -count",
+    description:
+      "Fixed a metrics test that failed when run more than once in the same process, because global counters kept their values from the earlier run. Reset only this test's series, and checked the test still catches a real counting bug.",
+    org: "OneBusAway",
+    project: "watchdog",
+    prLink: "https://github.com/OneBusAway/watchdog/pull/488",
+    status: "Merged",
+    mergedOn: "Nov 30, 2026",
+  },
+  {
+    title: "Clear stale vehicles when vehicle positions fail",
+    description:
+      "Fixed buses staying on the map when a feed's vehicle-positions source failed while its trip updates kept working, which kept resetting the staleness timer. Vehicles now age out after five minutes without new positions, with a regression test built from the bug report.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2211",
+    status: "Merged",
+    mergedOn: "Nov 30, 2026",
+  },
+  {
+    title: "Match stop code queries against the id fallback",
+    description:
+      "Fixed stop search by code missing stops that have no stop_code, even though the API shows their stop id as the code. Searches now fall back to the id for those stops, matching OneBusAway Java's search index.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2282",
+    status: "Merged",
+    mergedOn: "Dec 1, 2026",
+  },
+  {
+    title: "Stop GTFSBundleExpiringSoon firing for current bundles",
+    description:
+      "Fixed the bundle-expiry alert firing for feeds with months of service left, because it counted old one-day and seasonal services that had already ended. The alert now uses the latest expiration and the earliest-expiry gauge skips finished services, backed by new unit and alert-rule tests.",
+    org: "OneBusAway",
+    project: "watchdog",
+    prLink: "https://github.com/OneBusAway/watchdog/pull/577",
+    status: "Merged",
+    mergedOn: "Dec 6, 2026",
+  },
+  {
+    title: "Store the stops.txt direction column",
+    description:
+      "Follow-up to my go-gtfs PR: Maglev now stores each stop's direction from stops.txt and computes one from shapes only when the column is empty, as OneBusAway Java does. Pinned go-gtfs to the new commit and added a regression test that fails on main.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2272",
+    status: "Merged",
+    mergedOn: "Dec 7, 2026",
+  },
+  {
+    title: "Reject half-set realtime auth header pairs",
+    description:
+      "Fixed the server starting without authentication when only half of a realtime feed's auth header pair was set — it silently dropped the pair and polled the feed unauthenticated. Config validation now rejects a half pair from any source, as it already did for static feeds.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2240",
+    status: "Merged",
+    mergedOn: "Dec 8, 2026",
+  },
+  {
+    title: "Recover panics inside request ID, logging and metrics",
+    description:
+      "Fixed handler panics going unrecorded: recovery ran outside the request ID, logging and metrics middleware, so a panic skipped the access log and metrics and lost its request ID. Reordered the middleware so a recovered panic is logged and counted like any 500, with a test that drives the production order.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2186",
+    status: "Merged",
+    mergedOn: "Dec 8, 2026",
+  },
+  {
+    title: "Remove the block endpoint from CLAUDE.md",
+    description:
+      "Updated the contributor and coding-agent guide so it no longer lists the out-of-scope block endpoint as live, which was steering work toward it. Checked every endpoint in the table against the Maglev 1.0 scope page.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2204",
+    status: "Merged",
+    mergedOn: "Dec 8, 2026",
+  },
 ]
 
 // Orgs / projects you're aiming to contribute to next
 export const targets: Target[] = [
   { org: "OneBusAway", project: "maglev", repoLink: "https://github.com/OneBusAway/maglev" },
   { org: "OneBusAway", project: "watchdog", repoLink: "https://github.com/OneBusAway/watchdog" },
+  { org: "OneBusAway", project: "go-gtfs", repoLink: "https://github.com/OneBusAway/go-gtfs" },
   { org: "openMF", project:"mifos-gazelle",  repoLink: "https://github.com/openMF/mifos-gazelle" },
 ]
