@@ -290,6 +290,26 @@ export const contributions: Contribution[] = [
     status: "Merged",
     mergedOn: "Dec 8, 2026",
   },
+  {
+    title: "Drop the unreachable incomplete pair warning",
+    description:
+      "Removed a startup warning for a half-set realtime auth header pair that could no longer fire, since such configs are now rejected during validation. Confirmed both startup paths validate first, and that a complete pair still reaches the feed's headers.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2363",
+    status: "Merged",
+    mergedOn: "Dec 9, 2026",
+  },
+  {
+    title: "Leave situation allAffects directionId empty",
+    description:
+      "Service alerts now return an empty directionId in allAffects, matching the Java OneBusAway server, instead of enum names like \"UNSPECIFIED\", \"TRUE\" or \"FALSE\". Extended the Java-parity test to cover alerts with and without a direction.",
+    org: "OneBusAway",
+    project: "maglev",
+    prLink: "https://github.com/OneBusAway/maglev/pull/2351",
+    status: "Merged",
+    mergedOn: "Dec 9, 2026",
+  },
 ]
 
 // Orgs / projects you're aiming to contribute to next
