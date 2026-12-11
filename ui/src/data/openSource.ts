@@ -328,4 +328,5 @@ export const targets: Target[] = [
   { org: "OneBusAway", project: "watchdog", repoLink: "https://github.com/OneBusAway/watchdog" },
   { org: "OneBusAway", project: "go-gtfs", repoLink: "https://github.com/OneBusAway/go-gtfs" },
   { org: "openMF", project:"mifos-gazelle",  repoLink: "https://github.com/openMF/mifos-gazelle" },
+  { org: "open-telemetry", project: "opentelemetry-collector-contrib", repoLink: "https://github.com/open-telemetry/opentelemetry-collector-contrib" },
 ]
