@@ -310,6 +310,16 @@ export const contributions: Contribution[] = [
     status: "Merged",
     mergedOn: "Dec 9, 2026",
   },
+  {
+    title: "[receiver/podman] Close ssh-agent connection after SSH handshake",
+    description:
+      "The Podman receiver dialed the ssh-agent socket whenever SSH_AUTH_SOCK was set but never closed it, on both success and error paths. Now the connection is closed once the SSH handshake is done, and a new goleak test with an in-memory ssh-agent confirms nothing leaks.",
+    org: "open-telemetry",
+    project: "opentelemetry-collector-contrib",
+    prLink: "https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/53734",
+    status: "Merged",
+    mergedOn: "Dec 11, 2026",
+  },
 ]
 
 // Orgs / projects you're aiming to contribute to next
